@@ -1,0 +1,19 @@
+<h2 class="mb-3">Listado de elementos</h2>
+
+<button class="btn btn-success mb-3" (click)="showModal = true">
+  Añadir elemento
+</button>
+
+<app-new-item
+  *ngIf="showModal"
+  (close)="showModal = false">
+</app-new-item>
+
+<div class="row">
+  <div class="col-md-6 col-lg-4" *ngFor="let item of items$ | async; let i = index">
+    <app-item-card
+      [item]="item"
+      (delete)="remove(i)">
+    </app-item-card>
+  </div>
+</div>
