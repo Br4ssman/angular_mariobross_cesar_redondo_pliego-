@@ -7,14 +7,13 @@ import { environment } from '../../../environment/environment.prod';
   providedIn: 'root'
 })
 export class ItemsService {
-  // La URL base viene de tu environment.prod.ts
   private apiUrl = `${environment.apiUrl}/personajes`; 
 
   private itemsSubject = new BehaviorSubject<any[]>([]);
   items$ = this.itemsSubject.asObservable();
 
   constructor(private http: HttpClient) {
-    this.loadItems(); // Carga los datos al iniciar
+    this.loadItems();
   }
 
   loadItems() {
@@ -24,14 +23,12 @@ export class ItemsService {
   }
 
   add(item: any) {
-    // Post al backend de Laravel
     this.http.post(this.apiUrl, item).subscribe(() => {
-      this.loadItems(); // Recargamos la lista desde la BD
+      this.loadItems();
     });
   }
 
   remove(id: number) {
-    // Delete en el backend usando el ID de la base de datos
     this.http.delete(`${this.apiUrl}/${id}`).subscribe(() => {
       this.loadItems();
     });
